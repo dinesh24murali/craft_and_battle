@@ -1,0 +1,54 @@
+# Task: {{TASK_NAME}}
+
+**Status:** active | done
+**Created:** {{DATE}}
+**ADR refs:** <!-- e.g. ADR-0001, or "none" -->
+
+---
+
+## Goal
+
+<!-- One sentence: what this task achieves and why it matters -->
+
+## Background
+
+<!-- Why this task exists. Link to PRD section, ADR, or parent task if relevant.
+     Include enough context that an AI agent starting fresh can understand the purpose. -->
+
+## Acceptance Criteria
+
+- [ ] <!-- Specific, testable criterion -->
+- [ ] <!-- Specific, testable criterion -->
+- [ ] <!-- Add as many as needed -->
+
+## Dependencies
+
+- **Tasks:** <!-- List task names this depends on, or "none" -->
+- **Memory files:** <!-- List relevant memory files to read first, or "none" -->
+- **Docs:** <!-- Link to relevant PRD section, ADR, or architecture doc, or "none" -->
+
+## Files Expected to Change
+
+<!-- List the files you expect to create or modify. AI: fill this in the scratch file. -->
+
+## Design
+
+<!-- For frontend tasks only. Check docs/02_outputs/05_design_registry.md first. -->
+
+- **Skip design check:** No <!-- Set to "Yes" to skip Figma review and implement from requirements only -->
+- **Figma URL:** <!-- Direct link to the specific Figma frame(s), or "N/A" -->
+- **Figma frame names:** <!-- Exact frame names as they appear in Figma, or "N/A" -->
+- **Design notes:** <!-- Deviations from design, open questions, or designer clarifications -->
+- **Design reviewed:** [ ] <!-- Check after AI describes the Figma frame in the scratch file -->
+
+## Notes
+
+<!-- Any constraints, gotchas, or context the implementer should know.
+     Things that aren't in the docs but would save time. -->
+
+---
+
+## Scratch File
+
+AI: before implementing, create `tasks/active/{{TASK_NAME}}.scratch.md` with your plan.
+See `tasks/AGENTS.md` for the required scratch file format.
