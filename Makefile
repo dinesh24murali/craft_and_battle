@@ -1,49 +1,33 @@
-.PHONY: scaffold verify adr task check-env init help
+.PHONY: scaffold verify device-test adr task help
 
-## scaffold: Create the initial project structure (run once after cloning)
+## scaffold - Prepare the documentation, Godot and gameplay test directories
 scaffold:
-	@echo "Scaffolding [[PROJECT_NAME]]..."
-	@mkdir -p docs/02_outputs
-	@mkdir -p tasks/active tasks/done
-	@mkdir -p tests/e2e tests/contract
-	@mkdir -p verify/scripts
-	@mkdir -p backend frontend
-	@echo "Done. Next: fill in docs/00_intake/intake_questionnaire.md"
+	@mkdir -p docs/00_intake docs/01_prompts docs/02_outputs tasks/active tasks/done \
+		game/scenes game/scripts game/levels game/assets tests/gameplay verify/scripts
+	@touch docs/02_outputs/.gitkeep
 
-## verify: Run all verification checks (e2e + DOM)
+## verify - Check the framework and run available headless gameplay tests
 verify:
-	@echo "Running verification..."
-	@bash verify/scripts/run-e2e.sh
-	@npx ts-node verify/scripts/check-dom.ts
+	@python3 verify/scripts/check-framework.py
+	@bash verify/scripts/check-game.sh
 
-## adr: Create a new ADR (usage: make adr SLUG=my-decision)
-adr:
-	@if [ -z "$(SLUG)" ]; then echo "Usage: make adr SLUG=my-decision"; exit 1; fi
-	@N=$$(ls adr/*.md 2>/dev/null | grep -v template | grep -v AGENTS | wc -l); \
-	 N=$$((N + 1)); \
-	 PADDED=$$(printf "%04d" $$N); \
-	 cp adr/template.md "adr/$$PADDED-$(SLUG).md"; \
-	 echo "Created adr/$$PADDED-$(SLUG).md"
+## device-test - Install a debug APK on the selected Poco USB serial
+device-test:
+	@bash verify/scripts/device-test.sh
 
-## task: Create a new task from the template (usage: make task NAME=my-task)
+## task - Start a task, e.g. make task NAME=first-level
 task:
-	@if [ -z "$(NAME)" ]; then echo "Usage: make task NAME=my-task"; exit 1; fi
-	@cp tasks/_template.md "tasks/active/$(NAME).md"; \
-	 echo "Created tasks/active/$(NAME).md"
-	@echo "Next: ask your AI tool to write tasks/active/$(NAME).scratch.md before coding"
+	@test -n "$(NAME)" || { echo "Usage: make task NAME=my-task"; exit 1; }
+	@test ! -e "tasks/active/$(NAME).md" && cp tasks/_template.md "tasks/active/$(NAME).md"
+	@echo "Write tasks/active/$(NAME).scratch.md before coding."
 
-## check-env: Validate .env has all required vars from .env.example
-check-env:
-	@bash verify/scripts/check-env.sh
+## adr - Create a decision record, e.g. make adr SLUG=level-format
+adr:
+	@test -n "$(SLUG)" || { echo "Usage: make adr SLUG=my-decision"; exit 1; }
+	@last=$$(ls adr/[0-9][0-9][0-9][0-9]-*.md | sort | tail -1 | cut -c5-8 | sed 's/^0*//'); \
+	next=$$(printf '%04d' $$((last + 1))); \
+	cp adr/template.md "adr/$$next-$(SLUG).md" && echo "Created adr/$$next-$(SLUG).md"
 
-## init: List all unreplaced [[PLACEHOLDER]] tokens in the repo (run after cloning)
-init:
-	@echo "Scanning for unreplaced [[PLACEHOLDER]] tokens..."
-	@echo ""
-	@git ls-files | xargs grep -rn '\[\[' --include="*.md" --include="*.yml" --include="*.yaml" --include="*.sh" --include="*.ts" --include="*.json" 2>/dev/null | grep -v Binary || echo "✓ No unreplaced placeholders found"
-	@echo ""
-	@echo "Replace each token, then re-run 'make init' to verify."
-
-## help: Show this help
+## help - Show available targets
 help:
-	@grep -E '^## ' Makefile | sed 's/## //' | column -t -s ':'
+	@sed -n 's/^## //p' Makefile

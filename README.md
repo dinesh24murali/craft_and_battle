@@ -1,124 +1,29 @@
-# [[PROJECT_NAME]] — Vibecode Framework
+# Craft and Battle
 
-> A provider-agnostic vibe-coding framework. Works with Claude Code, Cursor, Codex, Gemini, or any AI tool.
+A Godot game-development workspace for a portrait Android campaign. The first milestone prepares the design workflow. The 96-second [reference recording](source.mp4) is the starting point for a playable first level and an expandable campaign on the Poco X8 Power.
 
----
+## Start with the reference
 
-## Quick Start
+1. From the repository root, run `make scaffold` and `make verify`. The framework requires Make, Bash and Python 3.
+2. Review the [intake](docs/00_intake/intake_questionnaire.md) alongside the recording. Add timestamps for observations and record proposed mechanics and unanswered questions in their own sections.
+3. During the document-generation milestone, run the prompts below in order. Give your AI tool the prompt and each file listed under **Required inputs**, attaching the video where necessary. Save the single Markdown result under `docs/02_outputs/` using the exact filename shown. Review it before continuing. That directory starts with only its marker.
+4. Record accepted architectural decisions in [adr/](adr/) and durable project knowledge in [memory/](memory/_index.md). Use the reviewed delivery plan to open the first playable task.
 
-```bash
-# 1. Clone this template
-git clone <this-repo> my-project
-cd my-project
+| Step | Output in `docs/02_outputs/` |
+| --- | --- |
+| [1. Reference analysis](docs/01_prompts/01_reference_analysis.prompt.md) | `01_gameplay_reference.md` |
+| [2. Game and campaign design](docs/01_prompts/02_game_and_campaign_design.prompt.md) | `02_game_design.md` |
+| [3. Mobile presentation and controls](docs/01_prompts/03_mobile_presentation_and_controls.prompt.md) | `03_mobile_presentation.md` |
+| [4. Godot architecture](docs/01_prompts/04_godot_architecture.prompt.md) | `04_godot_architecture.md` |
+| [5. Playable milestones](docs/01_prompts/05_playable_milestones.prompt.md) | `05_delivery_plan.md` |
+| [6. Android setup and playtesting](docs/01_prompts/06_android_setup_and_playtesting.prompt.md) | `06_android_playtest.md` |
 
-# 2. Find-and-replace all placeholders
-#    [[PROJECT_NAME]], [[BACKEND_LANG]], [[FRONTEND_FRAMEWORK]], etc.
-#    See AGENTS.md §6 for the full placeholder list
+## Develop and verify
 
-# 3. Scaffold directories
-make scaffold
+Use `make task NAME=first-level` to open a task. Write its scratch plan before coding, record significant decisions with `make adr SLUG=short-decision`, then verify and archive both task files. See the [contributor instructions](AGENTS.md).
 
-# 4. Fill in the intake questionnaire
-open docs/00_intake/intake_questionnaire.md
-```
+`make scaffold` prepares `game/scenes/`, `game/scripts/`, `game/levels/`, `game/assets/` and `tests/gameplay/` for development. Put the future Godot project at `game/project.godot`. Re-running scaffold preserves existing files.
 
----
+`make verify` checks the prompt chain and workflow references. Once the project exists, it also imports the project in headless Godot and runs the [gameplay tests](tests/AGENTS.md). Set `GODOT_BIN` to the editor executable if it is outside PATH. CI uses the same target.
 
-## Two-Phase Workflow
-
-### Phase 1 — Generate Your Documents (do this before writing code)
-
-Work through `docs/01_prompts/` in order. For each file:
-1. Open the `.prompt.md` file
-2. Fill in the `[[PLACEHOLDER]]` tokens from your intake questionnaire
-3. Paste the entire prompt into your AI tool of choice
-4. Save the output to `docs/02_outputs/` (e.g. `docs/02_outputs/01_prd.md`)
-
-| Prompt | Output |
-|--------|--------|
-| `01_prd.prompt.md` | Product Requirements Document |
-| `02_functional_spec.prompt.md` | Functional Specifications |
-| `03_tech_architecture.prompt.md` | Technical Architecture |
-| `04_api_spec.prompt.md` | OpenAPI 3.1 Spec |
-| `05_implementation_plan.prompt.md` | Phased Implementation Plan |
-| `06_dev_setup.prompt.md` | Developer Setup Guide |
-
-After generating docs:
-- Review and adjust outputs
-- Create your first ADRs from architectural decisions: `make adr SLUG=initial-stack`
-- Seed memory files from the architecture doc: `memory/<domain>.md`
-
-### Phase 2 — Build Features (the living project loop)
-
-For every feature or bugfix:
-
-```
-1. make task NAME=my-feature
-2. Ask AI: "Write the scratch file for tasks/active/my-feature.md"
-3. Review the scratch file — adjust if needed
-4. Tell AI to implement
-5. AI updates CHANGELOG.md and memory files
-6. make verify   (for frontend changes)
-7. AI moves task to tasks/done/
-```
-
----
-
-## Project Structure
-
-```
-.
-├── docs/
-│   ├── 00_intake/          # Fill this first
-│   ├── 01_prompts/         # Paste into any AI tool
-│   └── 02_outputs/         # AI-generated docs land here
-├── adr/                    # Architecture Decision Records
-├── memory/                 # AI memory / domain knowledge
-├── tasks/
-│   ├── active/             # In-progress tasks + scratch files
-│   └── done/               # Completed tasks
-├── tests/
-│   ├── e2e/                # Playwright end-to-end tests
-│   └── contract/           # OpenAPI contract tests
-├── verify/                 # Verification scripts and playbooks
-├── backend/                # Backend source code
-├── frontend/               # Frontend source code
-├── AGENTS.md               # Master AI instructions (all tools read this)
-├── CLAUDE.md               # Redirects to AGENTS.md
-└── .cursorrules            # Redirects to AGENTS.md
-```
-
----
-
-## AI Tool Setup
-
-This framework is **provider-agnostic**. The master instructions live in `AGENTS.md`.
-
-| Tool | Config file | Action |
-|------|-------------|--------|
-| Claude Code | `CLAUDE.md` | Redirects to `AGENTS.md` |
-| Cursor | `.cursorrules` | Redirects to `AGENTS.md` |
-| Codex / GPT | — | Paste `AGENTS.md` content as system prompt |
-| Gemini | — | Paste `AGENTS.md` content as system prompt |
-
----
-
-## Makefile Commands
-
-```bash
-make scaffold   # Create directories (run once)
-make verify     # Run e2e + DOM checks
-make adr SLUG=my-decision   # Create a new ADR
-make task NAME=my-feature   # Create a new task file
-make help       # Show all commands
-```
-
----
-
-## Philosophy
-
-- **Docs first, code second** — AI-generated documents become the spec; code follows
-- **Scratch files before code** — AI must plan before implementing
-- **CHANGELOG discipline** — every task leaves a trail
-- **Provider-agnostic** — prompts are plain markdown; paste anywhere
-- **Living memory** — domain knowledge is captured in `memory/`, not lost between sessions
+For the playable milestone, export a debug APK, then use `make device-test ANDROID_SERIAL=<Poco-USB-serial> APK=<debug-apk>`. The [device playtest](verify/android-playtest.md) covers selecting the phone, installation, a portrait playthrough and recording the result.

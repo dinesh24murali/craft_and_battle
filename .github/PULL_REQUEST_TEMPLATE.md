@@ -1,31 +1,10 @@
-# Pull Request
-
-## Linked Task
-
-`tasks/active/<task-name>.md` → moving to `tasks/done/` ✓
-
 ## Summary
 
-<!-- What does this PR do? One sentence. -->
+Link the task and its scratch plan. Describe the observable change and any related ADR.
 
-## Changes
+## Verification
 
-<!-- List the key files changed and why -->
--
--
-
-## Checklist
-
-- [ ] Scratch file was written before coding (`tasks/active/<task>.scratch.md`)
-- [ ] All acceptance criteria in the task file are checked off
-- [ ] `CHANGELOG.md` updated with an entry for this task
-- [ ] Relevant `memory/` files updated (if domain knowledge changed)
-- [ ] Tests pass locally
-- [ ] Coverage did not drop below `tests/coverage-baseline.json` thresholds
-- [ ] `make verify` passes (frontend changes only)
-- [ ] Task file moved to `tasks/done/`
-- [ ] ADR created if an architectural decision was made (`adr/NNNN-slug.md`)
-
-## Notes for Reviewer
-
-<!-- Anything the reviewer should know that isn't in the code or task file -->
+- [ ] Task acceptance criteria checked and `make verify` passed.
+- [ ] For a playable milestone, attach the Poco playthrough results or record the specific device blocker.
+- [ ] Changelog and relevant project memory updated.
+- [ ] Completed task and scratch plan archived together in `tasks/done/`.

@@ -36,4 +36,4 @@
 
 ## References
 
-- <!-- Links to relevant docs, PRD sections, issues, or prior ADRs -->
+- <!-- Links to game design sections, reference timestamps, issues or prior ADRs -->

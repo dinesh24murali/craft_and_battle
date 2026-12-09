@@ -9,7 +9,9 @@ Format: `- [YYYY-MM-DD] <task-name>: <one-line summary>`
 
 ## Unreleased
 
-<!-- AI: add entries here as tasks are completed -->
+## 2026-12-08
+
+- [2026-12-08] godot-campaign-framework: Added the reference intake, six ordered Godot campaign prompts, headless verification and a USB playtest workflow for the Poco X8 Power.
 
 ---
 

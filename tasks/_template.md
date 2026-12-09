@@ -1,44 +1,22 @@
-# Task: {{TASK_NAME}}
+# Task · {{TASK_NAME}}
 
-**Status:** active | done
-**Created:** {{DATE}}
-**ADR refs:** <!-- e.g. ADR-0001, or "none" -->
+- **Status:** active
+- **Created:** {{DATE}}
+- **ADR refs:** List applicable decision records.
 
----
+## Goal and background
 
-## Goal
+Describe the player-facing or framework outcome and why it matters.
 
-<!-- One sentence: what this task achieves and why it matters -->
+## Acceptance criteria
 
-## Background
+- [ ] Describe an observable success condition.
+- [ ] Record verification results, including phone observations for a playable milestone.
 
-<!-- Why this task exists. Link to PRD section, ADR, or parent task if relevant.
-     Include enough context that an AI agent starting fresh can understand the purpose. -->
+## Dependencies and expected files
 
-## Acceptance Criteria
+Link relevant design sections, memory files, tasks and ADRs. List expected changes in the scratch plan.
 
-- [ ] <!-- Specific, testable criterion -->
-- [ ] <!-- Specific, testable criterion -->
-- [ ] <!-- Add as many as needed -->
+## Scratch plan and results
 
-## Dependencies
-
-- **Tasks:** <!-- List task names this depends on, or "none" -->
-- **Memory files:** <!-- List relevant memory files to read first, or "none" -->
-- **Docs:** <!-- Link to relevant PRD section, ADR, or architecture doc, or "none" -->
-
-## Files Expected to Change
-
-<!-- List the files you expect to create or modify. AI: fill this in the scratch file. -->
-
-## Notes
-
-<!-- Any constraints, gotchas, or context the implementer should know.
-     Things that aren't in the docs but would save time. -->
-
----
-
-## Scratch File
-
-AI: before implementing, create `tasks/active/{{TASK_NAME}}.scratch.md` with your plan.
-See `tasks/AGENTS.md` for the required scratch file format.
+Create `tasks/active/{{TASK_NAME}}.scratch.md` before coding. Follow `tasks/AGENTS.md` and record actual results and outstanding constraints here.
